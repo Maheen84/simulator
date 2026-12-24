@@ -1,0 +1,38 @@
+:root{--teal:#0f766e;--dark:#0b3b39;--soft:#e6f4f1;--red:#dc2626;--blue:#2563eb;--ink:#14302e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f3f7f7;color:var(--ink);display:flex;min-height:100vh}
+aside{width:220px;background:var(--dark);color:#fff;padding:18px 12px;flex-shrink:0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:24px}.brand small{display:block;font-weight:400;opacity:.7;font-size:11px}
+.logo{background:var(--red);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;font-size:22px}
+aside button{display:block;width:100%;text-align:left;padding:11px 14px;margin:4px 0;border:0;border-radius:8px;background:none;color:#cfe8e4;font-size:14px;cursor:pointer}
+aside button.on,aside button:hover{background:var(--teal);color:#fff}
+main{flex:1;padding:24px;min-width:0}[hidden]{display:none!important}
+h2{margin:0 0 14px}h3{margin:4px 0 12px;font-size:16px}
+.hero{background:linear-gradient(135deg,var(--dark),var(--teal));color:#fff;border-radius:16px;padding:40px}
+.hero h1{font-size:36px;margin:8px 0}.hero p{opacity:.9}.who{margin-top:24px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.tiles a{background:#fff;border-radius:12px;padding:20px;cursor:pointer;border-top:4px solid var(--teal);box-shadow:0 2px 10px #0b3b3912;font-size:13px}
+.tiles b{display:block;font-size:17px;margin-bottom:6px}.note{color:#8a4b00;background:#fff4e0;padding:10px 14px;border-radius:8px;font-size:13px}
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px #0b3b3912}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+label{font-size:12px;font-weight:600}input,select{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #cbdcda;border-radius:7px;font-size:13px;background:#fff}
+button.main,button.ghost,.presets button,.player button{padding:9px 16px;border-radius:8px;border:1px solid var(--teal);cursor:pointer;background:var(--teal);color:#fff}
+button.ghost,.presets button{background:#fff;color:var(--teal)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.presets button{padding:5px 11px;font-size:12px}
+#err{margin-left:12px}#err,.bad{color:var(--red);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.stats div{background:var(--soft);border-radius:10px;padding:12px;font-size:12px}.stats b{display:block;font-size:22px;color:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scroll{max-height:320px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:6px 8px;border-bottom:1px solid #e3eeec;text-align:center}th{background:var(--soft);position:sticky;top:0}
+ol.steps li{margin:6px 0;font-family:Consolas,monospace;font-size:13px}
+svg text{font-size:11px;fill:var(--ink)}
+.player{display:flex;gap:12px;align-items:center;margin-bottom:12px}.player input[type=range]{flex:1}.player select{width:auto;margin:0}
+.clinic{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.room,.docs{border:2px dashed #bcd8d4;border-radius:12px;padding:12px;min-height:170px}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-content:flex-start}
+.p{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;background:var(--blue);animation:pop .3s}
+.p.high{background:var(--red)}@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.doc{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;margin-bottom:8px;min-height:54px;font-size:13px}
+.key{font-size:12px;margin-top:8px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 12px;background:var(--blue)}.key i.high{background:var(--red)}
+@media(max-width:800px){body{display:block}aside{width:auto}.tiles,.two,.clinic{grid-template-columns:1fr}}
