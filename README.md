@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Hospital Queue System
 Modelling and Simulation (CS-577), Group B, BSCS Evening Sem 6 Section A.
 Queuing models and simulator for the outpatient clinic of Zia Uddin Hospital, North Nazimabad.
@@ -20,3 +21,6 @@ Queuing models and simulator for the outpatient clinic of Zia Uddin Hospital, No
 | Data/XlsxFile.cs | Opens and writes .xlsx files |
 | wwwroot/index.html, css | Screens and design |
 | wwwroot/js | models.js, simulator.js (animation, graphs), data.js, common.js |
+=======
+# simulator
+>>>>>>> 8a067ad968faa648edee51d62fdcb3e8aecf6b26
