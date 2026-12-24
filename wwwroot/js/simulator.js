@@ -223,3 +223,12 @@ $("export").onclick = async () => {
 document.querySelector("#work .form").addEventListener("input", () => { clearInterval(timer); timer = null; $("simOut").innerHTML = ""; });
 document.head.insertAdjacentHTML("beforeend",
   "<style>.words{font-size:14px;line-height:1.7}.words h4{margin:14px 0 2px;color:var(--teal);border-bottom:1px solid var(--soft)}.words ul{margin:4px 0;padding-left:20px}.hint{font-size:12px;color:#567}#chart svg text{font-size:11px}</style>");
+
+// smaller graphs, and no empty graphs when nobody waits in the simulation
+document.head.insertAdjacentHTML("beforeend", "<style>svg[viewBox^='0 0 700']{max-height:240px}</style>");
+new MutationObserver(() => {
+  const box = document.querySelector("#simOut .two");
+  if (!box || !sim || sim.customers.some(c => c.wait > 0.005)) return;
+  box.style.display = "block";
+  box.innerHTML = card("No queue in this simulation", "<p>A doctor was always free when a patient arrived, so the simulated queue and waiting time are zero.</p>");
+}).observe($("simOut"), { childList: true });
