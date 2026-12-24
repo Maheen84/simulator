@@ -1,6 +1,23 @@
 // Runs the simulation, plays it as an animation and draws the results
 let sim = null, clock = 0, timer = null;
 
+// With Excel data: what really happened (from the file) next to what the simulator predicts
+function recorded(input) {
+  if (!input.data.length) return "";
+  const rows = [...input.data].sort((a, b) => a.arrival - b.arrival);
+  const waits = rows.map(r => r.wait);
+  const average = waits.reduce((a, b) => a + b, 0) / waits.length;
+  const waited = waits.filter(w => w > 0.005).length;
+  return card(`Recorded in the file vs simulated (${$("day").value})`,
+    stats([["Recorded average wait (min)", fmt(average)], ["Simulated average wait (min)", fmt(sim.wq)],
+      ["Recorded: patients who waited", `${waited} of ${rows.length}`], ["Recorded: longest wait", fmt(Math.max(...waits))]]) +
+    "<p class='hint'><b>Recorded</b> waiting time of each patient, taken from the file:</p>" +
+    bars(waits.slice(0, 60).map((_, i) => i + 1), [{ name: "Recorded wait, minutes", color: "#c2410c", values: waits.slice(0, 60) }]) +
+    `<div class="words"><p>The <b>recorded</b> wait is service start minus arrival in the file. The <b>simulated</b> wait assumes a free doctor starts the next patient immediately. ` +
+    (average - sim.wq >= 1 ? "The recorded wait is higher, so something besides busy doctors delayed patients, for example registration, breaks or doctors not being present. The file does not say which."
+      : "The two are close, so busy doctors explain most of the waiting.") + "</p></div>");
+}
+
 async function runSimulation() {
   clearInterval(timer);
   const input = readForm();
@@ -26,10 +43,10 @@ async function runSimulation() {
       <div class="clinic"><div class="room"><b>Waiting room: <span id="waitCount">0</span></b><div class="people" id="waiting"></div></div>
       <div class="docs" id="docs"></div></div>
       <div class="key"><i class="high"></i>Priority 1 (emergency) <i></i>Other patients · Served: <b id="served">0</b> · Turned away: <b>${sim.turnedAway}</b></div>`) +
-    card("Results for the whole run", stats([["Avg wait Wq (min)", fmt(sim.wq)], ["Time in system W", fmt(sim.w)], ["Lq", fmt(sim.lq)], ["L", fmt(sim.l)],
+    recorded(input) + card("Simulated results for the whole run", stats([["Avg wait Wq (min)", fmt(sim.wq)], ["Time in system W", fmt(sim.w)], ["Lq", fmt(sim.lq)], ["L", fmt(sim.l)],
       ["Doctor utilisation", fmt(sim.utilisation)], ["Chance of waiting", fmt(sim.pWait)], ["Response time", fmt(sim.response)]])) +
     ganttCard() +
-    `<div class="two">${card("Queue length over time", "<p class='hint'>Height = patients waiting at that minute.</p>" + queueGraph())}${card("Waiting time of each patient", "<p class='hint'>One bar per patient. No bar = no waiting.</p>" +
+    `<div class="two">${card("Queue length over time", "<p class='hint'>Height = patients waiting at that minute.</p>" + queueGraph())}${card("Simulated waiting time of each patient", "<p class='hint'>One bar per patient. No bar = no waiting.</p>" +
       bars(sim.customers.slice(0, 60).map(c => c.id), [{ name: "Minutes (first 60)", color: "#2563eb", values: sim.customers.slice(0, 60).map(c => c.wait) }]))}</div>` +
     compare +
     (input.discipline === "fcfs" ? "" : card("By priority", table(["Priority", "Patients", "Wq", "W"], sim.classes.map(c => [c.priority, c.count, fmt(c.wq), fmt(c.w)])))) +
